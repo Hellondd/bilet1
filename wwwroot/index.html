@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#293abc">
+  <title>Поля — мои заметки</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/notes.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="shell mast-inner">
+    <a class="brand" href="/" aria-label="Поля, главная"><i aria-hidden="true"></i>Поля</a>
+    <a class="api-link" href="/swagger"><span aria-hidden="true">{ }</span> Swagger</a>
+  </div></header>
+  <main class="shell">
+    <section class="banner" aria-labelledby="heading">
+      <div class="intro"><time id="today"></time><h1 id="heading">Мои заметки<span>.</span></h1></div>
+      <div class="illustration" aria-hidden="true"><div class="back-page"></div><div class="notebook"><div class="rings"></div><div class="cover-label"><b></b><i></i><i></i></div><div class="strap"></div></div><div class="pencil"></div></div>
+    </section>
+    <div class="workspace">
+      <section class="collection" aria-labelledby="list-heading">
+        <div class="section-title"><h2 id="list-heading">Коллекция</h2><span class="count" id="count" aria-label="Количество заметок">0</span></div>
+        <div class="filters" role="group" aria-label="Фильтр заметок">
+          <button type="button" aria-pressed="true" id="all">Все заметки</button>
+          <button type="button" aria-pressed="false" id="pinned">Закреплённые</button>
+        </div>
+        <p id="list-error" role="alert" hidden></p>
+        <div id="list"></div>
+        <div class="empty" id="empty" hidden><div class="sheet-symbol" aria-hidden="true"><i></i></div><strong id="empty-title"></strong><p id="empty-help"></p></div>
+      </section>
+      <section class="editor" aria-labelledby="editor-heading" id="editor">
+        <div class="editor-title"><h2 id="editor-heading">Новая заметка</h2><button type="button" id="new" hidden>+ Новая</button></div>
+        <form id="form">
+          <label for="title">Заголовок</label>
+          <input id="title" name="title" required maxlength="100" placeholder="Как назовём?">
+          <label for="content">Текст</label>
+          <textarea id="content" name="content" rows="3" placeholder="Запишите мысль…"></textarea>
+          <label class="check"><input type="checkbox" id="pin">Закрепить заметку</label>
+          <p role="alert" id="form-error" hidden></p>
+          <div class="actions"><button type="submit" class="save">Сохранить заметку</button><button type="button" id="delete" hidden>Удалить</button></div>
+        </form>
+      </section>
+    </div>
+    <p class="notice" role="status" id="notice"></p>
+  </main>
+</body>
+</html>
